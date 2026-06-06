@@ -83,7 +83,7 @@ export default function Skills() {
               style={{
                 borderRadius: '8px', padding: '10px 20px', fontSize: '15px', fontWeight: 600,
                 cursor: 'pointer', transition: 'all 0.2s ease',
-                background: activeTab === cat ? 'var(--text-primary)' : 'rgba(255,255,255,0.02)',
+                background: activeTab === cat ? 'var(--text-primary)' : 'var(--btn-sec-bg)',
                 color: activeTab === cat ? 'var(--bg-color)' : 'var(--text-secondary)',
                 border: activeTab === cat ? '1px solid var(--text-primary)' : '1px solid var(--glass-border)',
                 outline: 'none',

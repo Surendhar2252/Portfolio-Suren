@@ -58,7 +58,7 @@ export default function Projects() {
               style={{
                 borderRadius: '8px', padding: '10px 20px', fontSize: '15px', fontWeight: 600,
                 cursor: 'pointer', transition: 'all 0.2s ease',
-                background: activeFilter === tab ? 'var(--text-primary)' : 'rgba(255,255,255,0.02)',
+                background: activeFilter === tab ? 'var(--text-primary)' : 'var(--btn-sec-bg)',
                 color: activeFilter === tab ? 'var(--bg-color)' : 'var(--text-secondary)',
                 border: activeFilter === tab ? '1px solid var(--text-primary)' : '1px solid var(--glass-border)',
                 outline: 'none',

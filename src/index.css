@@ -21,6 +21,14 @@
   --glass-bg: rgba(15, 23, 42, 0.6);
   --glass-border: rgba(255, 255, 255, 0.06);
 
+  --glass-card-hover-bg: rgba(15, 23, 42, 0.65);
+  --glass-card-hover-shadow: 0 12px 30px 0 rgba(0, 0, 0, 0.25);
+  --btn-sec-bg: rgba(255, 255, 255, 0.03);
+  --btn-sec-border: rgba(255, 255, 255, 0.08);
+  --btn-sec-hover-bg: rgba(255, 255, 255, 0.07);
+  --btn-sec-hover-border: rgba(255, 255, 255, 0.15);
+  --back-to-top-bg: rgba(15, 23, 42, 0.8);
+
   /* Fonts */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -46,6 +54,14 @@ html.light {
   --glass-border: rgba(15, 23, 42, 0.08);
   
   --header-bg: rgba(248, 250, 252, 0.8);
+
+  --glass-card-hover-bg: rgba(255, 255, 255, 0.95);
+  --glass-card-hover-shadow: 0 12px 30px 0 rgba(15, 23, 42, 0.08);
+  --btn-sec-bg: rgba(15, 23, 42, 0.04);
+  --btn-sec-border: rgba(15, 23, 42, 0.08);
+  --btn-sec-hover-bg: rgba(15, 23, 42, 0.08);
+  --btn-sec-hover-border: rgba(15, 23, 42, 0.16);
+  --back-to-top-bg: rgba(255, 255, 255, 0.9);
 
   color-scheme: light;
 }
@@ -190,8 +206,8 @@ main {
 .glass-card:hover {
   transform: translateY(-4px);
   border-color: rgba(99, 102, 241, 0.15);
-  background: rgba(15, 23, 42, 0.6);
-  box-shadow: 0 12px 30px 0 rgba(0, 0, 0, 0.25);
+  background: var(--glass-card-hover-bg);
+  box-shadow: var(--glass-card-hover-shadow);
 }
 
 .glass-card:hover::before {
@@ -395,10 +411,10 @@ main {
   width: 44px;
   height: 44px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--glass-border);
   cursor: pointer;
-  background: rgba(15, 23, 42, 0.8);
-  color: #ffffff;
+  background: var(--back-to-top-bg);
+  color: var(--text-primary);
   font-size: 18px;
   display: flex;
   align-items: center;
@@ -442,8 +458,8 @@ main {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--btn-sec-bg);
+  border: 1px solid var(--btn-sec-border);
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -454,8 +470,8 @@ main {
 }
 .btn-secondary:hover {
   transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.15);
+  background: var(--btn-sec-hover-bg);
+  border-color: var(--btn-sec-hover-border);
 }
 
 .btn-shimmer {
