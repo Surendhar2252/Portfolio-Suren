@@ -7,6 +7,7 @@ import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import ParticleBackground from './components/ParticleBackground';
 
 // ─── Nav items ────────────────────────────────────────────
 const navItems = [
@@ -201,6 +202,7 @@ export default function App() {
 
   return (
     <div style={{ minHeight: '100vh', overflowX: 'hidden', position: 'relative' }}>
+      <ParticleBackground />
       {/* Scroll progress bar */}
       <div className="scroll-progress-bar" />
 
