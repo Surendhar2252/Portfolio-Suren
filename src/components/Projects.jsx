@@ -12,7 +12,7 @@ const projects = [
     description: 'A Gemini-based AI chatbot platform with web-search grounding, real-time responses, and a polished React dashboard.',
     tags: ['React', 'FastAPI', 'Gemini API', 'Python'],
     metrics: [{ icon: '🤖', value: 'Gemini', label: 'LLM Backend' }, { icon: '⚡', value: '<2s', label: 'Response time' }, { icon: '🔍', value: 'Live', label: 'Web grounding' }],
-    featured: true, github: 'https://github.com/Surendhar2252', live: '#',
+    featured: true, github: 'https://github.com/Surendhar2252/IntelliAssist.git', live: '#',
     image: intelliassistMockup,
   },
   {
@@ -20,7 +20,7 @@ const projects = [
     description: 'A CNN-based deep learning model for brain tumor detection from MRI scans with explainable attention heatmaps for clinician review.',
     tags: ['PyTorch', 'Python', 'OpenCV', 'FastAPI'],
     metrics: [{ icon: '🎯', value: '95%', label: 'Validation accuracy' }, { icon: '🧠', value: 'CNN', label: 'Architecture' }, { icon: '🖼️', value: 'MRI', label: 'Imaging data' }],
-    featured: false, github: 'https://github.com/Surendhar2252', live: '#',
+    featured: false, github: 'https://github.com/Surendhar2252/Braimer.git', live: '#',
     image: brainTumorCnnMockup,
   },
   {
@@ -28,7 +28,7 @@ const projects = [
     description: 'An AI-driven agricultural prediction tool forecasting crop yields and weather patterns using ML models and real-time data.',
     tags: ['Python', 'React', 'TensorFlow', 'PostgreSQL'],
     metrics: [{ icon: '🌾', value: 'Crop', label: 'Yield prediction' }, { icon: '☁️', value: 'Real-time', label: 'Weather data' }, { icon: '📊', value: 'ML', label: 'Forecasting' }],
-    featured: false, github: 'https://github.com/Surendhar2252', live: '#',
+    featured: false, github: 'https://github.com/Surendhar2252/AgriCast.git', live: '#',
     image: agricastMockup,
   },
 ];
@@ -55,14 +55,7 @@ export default function Projects() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
           {filterTabs.map(tab => (
             <button key={tab} onClick={() => setFilter(tab)}
-              style={{
-                borderRadius: '8px', padding: '10px 20px', fontSize: '15px', fontWeight: 600,
-                cursor: 'pointer', transition: 'all 0.2s ease',
-                background: activeFilter === tab ? 'var(--text-primary)' : 'var(--btn-sec-bg)',
-                color: activeFilter === tab ? 'var(--bg-color)' : 'var(--text-secondary)',
-                border: activeFilter === tab ? '1px solid var(--text-primary)' : '1px solid var(--glass-border)',
-                outline: 'none',
-              }}>
+              className={`filter-btn ${activeFilter === tab ? 'active' : ''}`}>
               {tab}
             </button>
           ))}
@@ -138,16 +131,15 @@ export default function Projects() {
             {/* Tags */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '24px', marginTop: 'auto' }}>
               {project.tags.map(tag => (
-                <span key={tag} style={{ fontSize: '13px', fontWeight: 600, padding: '3px 8px', borderRadius: '6px', background: 'rgba(255,255,255,0.02)', border: '1px solid var(--glass-border)', color: 'var(--text-secondary)' }}>{tag}</span>
+                <span key={tag} className="tag-chip">{tag}</span>
               ))}
             </div>
 
             {/* Links */}
             <div style={{ display: 'flex' }}>
               <a href={project.github} target="_blank" rel="noreferrer"
-                style={{ width: '100%', textAlign: 'center', padding: '10px', borderRadius: '8px', border: '1px solid var(--glass-border)', color: 'var(--text-secondary)', fontSize: '15px', fontWeight: 600, transition: 'all 0.2s ease', background: 'rgba(255,255,255,0.02)', textDecoration: 'none' }}
-                onMouseEnter={e => { e.currentTarget.style.borderColor='var(--cyan)'; e.currentTarget.style.color='var(--text-primary)'; e.currentTarget.style.background='rgba(99, 102, 241, 0.05)'; }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor='var(--glass-border)'; e.currentTarget.style.color='var(--text-secondary)'; e.currentTarget.style.background='rgba(255,255,255,0.02)'; }}>
+                className="btn-secondary"
+                style={{ width: '100%', justifyContent: 'center', padding: '10px', borderRadius: '8px', fontSize: '15px', fontWeight: 600, textDecoration: 'none' }}>
                 GitHub
               </a>
             </div>

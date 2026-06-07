@@ -66,7 +66,7 @@ export default function About() {
               width: '100%',
               height: 'auto',
               borderRadius: '16px',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
+              border: '1px solid var(--glass-border)',
               boxShadow: '0 20px 40px rgba(0, 0, 0, 0.4)',
               objectFit: 'cover',
             }}

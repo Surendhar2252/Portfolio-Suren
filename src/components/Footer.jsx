@@ -70,7 +70,7 @@ export default function Footer() {
           <p style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--text-muted)', marginBottom: '16px', fontWeight: 700 }}>Connect</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {[
-              { href: 'https://github.com/Surendhar2252', label: 'GitHub', icon: <GithubIcon /> },
+              { href: 'https://github.com/Surendhar2252?tab=repositories', label: 'GitHub', icon: <GithubIcon /> },
               { href: 'https://www.linkedin.com/in/surendhar2005/', label: 'LinkedIn', icon: <LinkedinIcon /> },
               { href: 'mailto:surendhardheivathal@gmail.com', label: 'Email', icon: null },
             ].map(s => (
@@ -86,7 +86,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', maxWidth: '1450px', margin: '0 auto', padding: '20px 3%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+      <div style={{ borderTop: '1px solid var(--glass-border)', maxWidth: '1450px', margin: '0 auto', padding: '20px 3%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
         <p style={{ fontSize: '14px', color: 'var(--text-muted)' }}>
           © {new Date().getFullYear()} Surendhar M S. Crafted with React, Vite & passion.
         </p>

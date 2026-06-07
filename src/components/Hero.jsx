@@ -160,7 +160,7 @@ export default function Hero() {
             View My Work
           </button>
           <a 
-            href="/resume.pdf" 
+            href={`${import.meta.env.BASE_URL}resume.pdf`} 
             target="_blank" 
             rel="noopener noreferrer" 
             className="btn-secondary" 
@@ -172,7 +172,7 @@ export default function Hero() {
               textDecoration: 'none'
             }}
           >
-            Download CV
+            Open CV
           </a>
         </div>
 

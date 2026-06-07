@@ -4,7 +4,7 @@ import confetti from 'canvas-confetti';
 
 const contactLinks = [
   {
-    label: 'GitHub', href: 'https://github.com/Surendhar2252', description: 'Check out my repositories',
+    label: 'GitHub', href: 'https://github.com/Surendhar2252?tab=repositories', description: 'Check out my repositories',
     color: 'from-slate-400 to-slate-200',
     icon: (
       <svg viewBox="0 0 24 24" style={{ width: '18px', height: '18px', fill: 'currentColor' }} aria-hidden="true">
@@ -81,10 +81,7 @@ export default function Contact() {
           <p style={{ fontSize: '16px', color: 'var(--text-secondary)', fontWeight: 500 }}>Find me on</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {contactLinks.map(item => (
-              <a key={item.label} href={item.href} target="_blank" rel="noreferrer"
-                style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '12px 14px', borderRadius: '8px', border: '1px solid var(--glass-border)', background: 'rgba(255,255,255,0.02)', transition: 'all 0.25s ease', color: 'var(--text-primary)' }}
-                onMouseEnter={e => { e.currentTarget.style.borderColor='rgba(99, 102, 241, 0.3)'; e.currentTarget.style.background='rgba(99, 102, 241, 0.02)'; }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor='var(--glass-border)'; e.currentTarget.style.background='rgba(255,255,255,0.02)'; }}>
+              <a key={item.label} href={item.href} target="_blank" rel="noreferrer" className="contact-card">
                 <span style={{ width: '36px', height: '36px', borderRadius: '6px', background: `linear-gradient(135deg, ${item.color.split(' ')[1]}, ${item.color.split(' ')[3] || '#4f46e5'})`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', flexShrink: 0 }}>
                   {item.icon}
                 </span>

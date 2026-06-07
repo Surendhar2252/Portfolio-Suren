@@ -34,7 +34,7 @@ function SkillBar({ skill, index }) {
       style={{ padding: '20px', opacity: 0, animation: inView ? `fadeInCard 0.5s ease ${index * 0.04}s forwards` : 'none' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '36px', height: '36px', borderRadius: '6px', border: '1px solid var(--glass-border)', background: 'rgba(255,255,255,0.02)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '6px' }}>
+          <div style={{ width: '36px', height: '36px', borderRadius: '6px', border: '1px solid var(--glass-border)', background: 'var(--btn-sec-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '6px' }}>
             <img src={skill.logo} alt={skill.name}
               style={{ width: '100%', height: '100%', objectFit: 'contain' }}
               onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = FALLBACK; }} />
@@ -80,14 +80,7 @@ export default function Skills() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
           {categories.map(cat => (
             <button key={cat} onClick={() => setActiveTab(cat)}
-              style={{
-                borderRadius: '8px', padding: '10px 20px', fontSize: '15px', fontWeight: 600,
-                cursor: 'pointer', transition: 'all 0.2s ease',
-                background: activeTab === cat ? 'var(--text-primary)' : 'var(--btn-sec-bg)',
-                color: activeTab === cat ? 'var(--bg-color)' : 'var(--text-secondary)',
-                border: activeTab === cat ? '1px solid var(--text-primary)' : '1px solid var(--glass-border)',
-                outline: 'none',
-              }}>
+              className={`filter-btn ${activeTab === cat ? 'active' : ''}`}>
               {cat}
             </button>
           ))}

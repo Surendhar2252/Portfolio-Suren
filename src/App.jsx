@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Home, User, Briefcase, Code2, History, Mail, Menu, X, Sun, Moon } from 'lucide-react';
+import { Home, User, Briefcase, Code2, History, Mail, Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
@@ -27,7 +27,7 @@ function Header({ activeSection, theme, setTheme }) {
     const el = document.getElementById(id);
     if (el) {
       // Calculate offset if header is fixed
-      const headerHeight = 72;
+      const headerHeight = 96;
       const elementPosition = el.getBoundingClientRect().top + window.scrollY;
       const offsetPosition = elementPosition - headerHeight;
 
@@ -48,7 +48,7 @@ function Header({ activeSection, theme, setTheme }) {
           </div>
           
           <nav className="header-nav">
-            {navItems.map((item) => {
+            {navItems.filter(item => item.id !== 'contact').map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <button
@@ -61,37 +61,32 @@ function Header({ activeSection, theme, setTheme }) {
                 </button>
               );
             })}
+          </nav>
 
+          <div className="header-actions">
             {/* Light / Dark Mode Toggle */}
             <button
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              className="theme-toggle-btn"
               aria-label="Toggle light and dark theme"
-              style={{
-                background: 'transparent',
-                border: 'none',
-                color: 'var(--text-secondary)',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '8px',
-                marginLeft: '8px',
-                transition: 'color 0.2s ease',
-              }}
-              onMouseEnter={e => e.currentTarget.style.color = 'var(--cyan)'}
-              onMouseLeave={e => e.currentTarget.style.color = 'var(--text-secondary)'}
             >
               {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
             </button>
-          </nav>
 
-          <button
-            className="hamburger-btn"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+            {/* Let's Talk CTA button */}
+            <button className="cta-btn" onClick={() => handleClick('contact')}>
+              Let's Talk <ArrowUpRight size={16} />
+            </button>
+
+            {/* Mobile Toggle Hamburger */}
+            <button
+              className="hamburger-btn"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle menu"
+            >
+              {isOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -210,7 +205,7 @@ export default function App() {
       <Header activeSection={activeSection} theme={theme} setTheme={setTheme} />
 
       {/* Main content */}
-      <main style={{ paddingBottom: '60px', paddingTop: '72px' }}>
+      <main>
         <Hero />
         <About />
         <Skills />

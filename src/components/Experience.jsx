@@ -77,16 +77,8 @@ export default function Experience() {
 
             {/* Card wrapper */}
             <div
-              className="glass-card"
-              style={{ padding: '28px', borderRadius: '16px', transition: 'all 0.25s ease', cursor: 'default' }}
-              onMouseEnter={e => {
-                e.currentTarget.style.transform = 'translateX(4px)';
-                e.currentTarget.style.borderColor = 'rgba(99, 102, 241, 0.3)';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.transform = 'none';
-                e.currentTarget.style.borderColor = '';
-              }}
+              className="glass-card experience-card"
+              style={{ padding: '28px', borderRadius: '16px', cursor: 'default' }}
             >
               {/* Top row */}
               <div style={{
@@ -107,7 +99,7 @@ export default function Experience() {
                 </div>
                 <span style={{
                   fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)',
-                  background: 'rgba(255, 255, 255, 0.02)', border: '1px solid var(--glass-border)',
+                  background: 'var(--btn-sec-bg)', border: '1px solid var(--glass-border)',
                   padding: '4px 10px', borderRadius: '6px',
                   textTransform: 'uppercase', letterSpacing: '0.05em', whiteSpace: 'nowrap',
                 }}>
@@ -125,15 +117,7 @@ export default function Experience() {
               {/* Tag chips */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                 {item.tags.map(tag => (
-                  <span key={tag} style={{
-                    background: 'rgba(255,255,255,0.02)',
-                    border: '1px solid rgba(255,255,255,0.06)',
-                    padding: '4px 10px', borderRadius: '6px',
-                    fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)',
-                    transition: 'all 0.2s ease',
-                  }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor='rgba(255,255,255,0.1)'; e.currentTarget.style.color='#fff'; }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor='rgba(255,255,255,0.06)'; e.currentTarget.style.color='var(--text-secondary)'; }}>
+                  <span key={tag} className="tag-chip">
                     {tag}
                   </span>
                 ))}
