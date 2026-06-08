@@ -5,7 +5,7 @@ const navLinks = [
   { href: '#about', label: 'About' },
   { href: '#skills', label: 'Skills' },
   { href: '#projects', label: 'Projects' },
-  { href: '#experience', label: 'Experience' },
+  { href: '#education', label: 'Education' },
   { href: '#contact', label: 'Contact' },
 ];
 
@@ -88,9 +88,9 @@ export default function Footer() {
       {/* Bottom bar */}
       <div style={{ borderTop: '1px solid var(--glass-border)', maxWidth: '1450px', margin: '0 auto', padding: '20px 3%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
         <p style={{ fontSize: '14px', color: 'var(--text-muted)' }}>
-          © {new Date().getFullYear()} Surendhar M S. Crafted with React, Vite & passion.
+          © {new Date().getFullYear()} Surendhar M S. All rights reserved.
         </p>
-        <p style={{ fontSize: '14px', color: 'var(--text-muted)' }}>Portfolio-2 — Best of Both Worlds</p>
+        <p style={{ fontSize: '14px', color: 'var(--text-muted)' }}>Crafted with React, Vite & passion.</p>
       </div>
     </footer>
   );

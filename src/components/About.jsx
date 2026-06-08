@@ -1,39 +1,6 @@
-import React, { useRef, useState, useEffect } from 'react';
-import { GraduationCap } from 'lucide-react';
+import React from 'react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import aboutAiGraphic from '../assets/about_ai_graphic.png';
-
-function CounterNumber({ end, suffix }) {
-  const ref = useRef(null);
-  const [count, setCount] = useState(0);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setInView(true); }, { threshold: 0.3 });
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!inView) return;
-    let cur = 0;
-    const duration = 1200; // ms
-    const stepTime = 16;
-    const steps = duration / stepTime;
-    const inc = end / steps;
-    const t = setInterval(() => {
-      cur += inc;
-      if (cur >= end) {
-        setCount(end);
-        clearInterval(t);
-      } else {
-        setCount(Math.ceil(cur));
-      }
-    }, stepTime);
-    return () => clearInterval(t);
-  }, [inView, end]);
-
-  return <span ref={ref}>{count}{suffix}</span>;
-}
 
 export default function About() {
   return (
@@ -44,225 +11,137 @@ export default function About() {
       width: '100%', 
       position: 'relative' 
     }}>
-      <div style={{
-        display: 'flex',
-        flexDirection: 'row',
-        gap: '60px',
-        alignItems: 'flex-start',
-        flexWrap: 'wrap',
-      }}>
-        {/* Left column: AI Illustration */}
-        <div style={{
-          flex: '1 1 360px',
-          maxWidth: '440px',
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-        }}>
+      <style>{`
+        .about-grid {
+          display: grid;
+          grid-template-columns: 1fr 1.3fr;
+          gap: 64px;
+          align-items: center;
+        }
+        .about-image-wrapper {
+          position: relative;
+          transform: rotate(-2.5deg);
+          padding: 6px;
+          border-radius: 24px;
+          border: 3px solid var(--cyan);
+          box-shadow: 0 0 25px rgba(6, 182, 212, 0.25);
+          background: var(--bg-card);
+          transition: all 0.3s ease;
+          max-width: 380px;
+          justify-self: center;
+          width: 100%;
+        }
+        .about-image-wrapper:hover {
+          transform: rotate(0deg) scale(1.02);
+          box-shadow: 0 0 35px rgba(6, 182, 212, 0.4);
+        }
+        .about-image {
+          width: 100%;
+          height: auto;
+          border-radius: 18px;
+          display: block;
+          object-fit: cover;
+        }
+        .about-content {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          text-align: left;
+        }
+        .about-contact-item {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          color: var(--text-secondary);
+          text-decoration: none;
+          font-size: 15px;
+          transition: color 0.2s ease;
+        }
+        .about-contact-item:hover {
+          color: var(--cyan);
+        }
+        .about-contact-icon {
+          color: var(--cyan);
+          flex-shrink: 0;
+        }
+        @media (max-width: 900px) {
+          .about-grid {
+            grid-template-columns: 1fr;
+            gap: 48px;
+          }
+          .about-image-wrapper {
+            max-width: 320px;
+          }
+          .about-content {
+            align-items: center;
+            text-align: center;
+          }
+          .about-contact-list {
+            align-items: center !important;
+          }
+        }
+      `}</style>
+
+      <div className="about-grid">
+        {/* Left Column: Tilted Image Card */}
+        <div className="about-image-wrapper">
           <img 
             src={aboutAiGraphic} 
             alt="AI & Machine Learning Concept" 
-            style={{
-              width: '100%',
-              height: 'auto',
-              borderRadius: '16px',
-              border: '1px solid var(--glass-border)',
-              boxShadow: '0 20px 40px rgba(0, 0, 0, 0.4)',
-              objectFit: 'cover',
-            }}
+            className="about-image"
           />
         </div>
 
-        {/* Right column: Content */}
-        <div style={{
-          flex: '1.6 1 550px',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-start',
-        }}>
-          {/* Header text */}
+        {/* Right Column: Text and Contact Info */}
+        <div className="about-content">
           <h2 style={{
             fontFamily: 'var(--font-display)',
             fontSize: 'clamp(32px, 4.5vw, 46px)',
             fontWeight: 800,
             lineHeight: 1.2,
-            marginBottom: '20px',
+            marginBottom: '24px',
             color: 'var(--text-primary)',
           }}>
-            Passionate about <span className="gradient-text">AI &amp; Innovation</span>
+            About <span className="gradient-text">Me</span>
           </h2>
 
-          {/* Description */}
           <p style={{
-            fontSize: '17px',
+            fontSize: '16.5px',
+            color: 'var(--text-secondary)',
+            lineHeight: 1.7,
+            marginBottom: '20px',
+          }}>
+            I'm a passionate and detail-oriented Artificial Intelligence and Machine Learning student with a deep interest in crafting intelligent applications and modern web interfaces. I specialize in combining robust backend ML models (using Python, TensorFlow, and RAG architectures) with intuitive, responsive web experiences.
+          </p>
+
+          <p style={{
+            fontSize: '16.5px',
             color: 'var(--text-secondary)',
             lineHeight: 1.7,
             marginBottom: '32px',
           }}>
-            Final-year B.E. in Artificial Intelligence and Machine Learning student with hands-on expertise in developing intelligent systems using Python, TensorFlow, Flask, OpenCV, LSTM networks, and RAG architectures. Passionate about automation, computer vision, and deploying production-ready AI solutions.
+            Beyond AI/ML research, I am proficient in full-stack development using technologies like React, Node.js, and modern databases. Whether it's training LSTM models, optimizing databases, or building polished user experiences, I aim to deliver high-performance solutions that bridge the gap between AI and the web.
           </p>
 
-          {/* Education Journey Header */}
-          <div style={{
+          {/* Contact Details List */}
+          <div className="about-contact-list" style={{
             display: 'flex',
-            alignItems: 'center',
-            gap: '10px',
-            marginBottom: '20px',
-          }}>
-            <GraduationCap size={24} style={{ color: 'var(--cyan)' }} />
-            <h3 style={{
-              fontSize: '20px',
-              fontWeight: 700,
-              color: 'var(--text-primary)',
-            }}>Education Journey</h3>
-          </div>
-
-          {/* Education Journey Timeline */}
-          <div style={{
-            position: 'relative',
-            paddingLeft: '24px',
-            borderLeft: '2px solid rgba(99, 102, 241, 0.3)',
-            marginBottom: '40px',
-            width: '100%',
-            textAlign: 'left',
-          }}>
-            {/* Dot */}
-            <div style={{
-              position: 'absolute',
-              left: '-6px',
-              top: '6px',
-              width: '10px',
-              height: '10px',
-              borderRadius: '50%',
-              backgroundColor: 'var(--purple)',
-              boxShadow: '0 0 10px var(--purple)',
-            }} />
-            
-            {/* Year */}
-            <div style={{
-              fontSize: '14px',
-              fontWeight: 600,
-              color: 'var(--cyan)',
-              marginBottom: '6px',
-            }}>
-              2022-2026
-            </div>
-
-            {/* Course Title */}
-            <h4 style={{
-              fontSize: '18px',
-              fontWeight: 700,
-              color: 'var(--text-primary)',
-              marginBottom: '4px',
-            }}>
-              B.E. in Artificial Intelligence and Machine Learning
-            </h4>
-
-            {/* College */}
-            <p style={{
-              fontSize: '16px',
-              color: 'var(--text-secondary)',
-            }}>
-              K.S.Rangasamy College of Technology, Tiruchengode
-            </p>
-          </div>
-
-          {/* Stats Cards Grid */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
+            flexDirection: 'column',
             gap: '16px',
+            alignItems: 'flex-start',
             width: '100%',
           }}>
-            {/* Card 1: Academic Year */}
-            <div className="glass-card" style={{
-              padding: '20px 16px',
-              textAlign: 'center',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              alignItems: 'center',
-              minHeight: '120px',
-            }}>
-              <div style={{
-                fontSize: '20px',
-                fontWeight: 800,
-                color: 'var(--text-primary)',
-                lineHeight: 1.3,
-                marginBottom: '6px',
-                fontFamily: 'var(--font-sans)',
-              }}>
-                Final<br />Year<br />(2026)
-              </div>
-              <div style={{
-                fontSize: '11px',
-                color: 'var(--text-muted)',
-                fontWeight: 600,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-              }}>
-                Academic Year
-              </div>
-            </div>
-
-            {/* Card 2: Projects Completed */}
-            <div className="glass-card" style={{
-              padding: '20px 16px',
-              textAlign: 'center',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              alignItems: 'center',
-              minHeight: '120px',
-            }}>
-              <div style={{
-                fontSize: '32px',
-                fontWeight: 800,
-                color: 'var(--purple)',
-                marginBottom: '6px',
-                fontFamily: 'var(--font-sans)',
-              }}>
-                <CounterNumber end={3} suffix="+" />
-              </div>
-              <div style={{
-                fontSize: '11px',
-                color: 'var(--text-muted)',
-                fontWeight: 600,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-              }}>
-                Projects Completed
-              </div>
-            </div>
-
-            {/* Card 3: Certifications */}
-            <div className="glass-card" style={{
-              padding: '20px 16px',
-              textAlign: 'center',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              alignItems: 'center',
-              minHeight: '120px',
-            }}>
-              <div style={{
-                fontSize: '32px',
-                fontWeight: 800,
-                color: 'var(--purple)',
-                marginBottom: '6px',
-                fontFamily: 'var(--font-sans)',
-              }}>
-                <CounterNumber end={4} suffix="+" />
-              </div>
-              <div style={{
-                fontSize: '11px',
-                color: 'var(--text-muted)',
-                fontWeight: 600,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-              }}>
-                Certifications Earned
-              </div>
+            <a href="mailto:surendhardheivathal@gmail.com" className="about-contact-item">
+              <Mail size={18} className="about-contact-icon" />
+              <span>surendhardheivathal@gmail.com</span>
+            </a>
+            <a href="tel:+919750044448" className="about-contact-item">
+              <Phone size={18} className="about-contact-icon" />
+              <span>+91 97500 44448</span>
+            </a>
+            <div className="about-contact-item" style={{ cursor: 'default' }}>
+              <MapPin size={18} className="about-contact-icon" />
+              <span>Tamil Nadu, India</span>
             </div>
           </div>
         </div>

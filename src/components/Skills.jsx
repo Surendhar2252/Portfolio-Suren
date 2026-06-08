@@ -22,6 +22,8 @@ const FALLBACK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
 function SkillBar({ skill, index }) {
   const ref = useRef(null);
   const [inView, setInView] = React.useState(false);
+  const [animatedWidth, setAnimatedWidth] = React.useState(0);
+  const [isResetting, setIsResetting] = React.useState(false);
 
   React.useEffect(() => {
     const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setInView(true); }, { threshold: 0.2 });
@@ -29,9 +31,31 @@ function SkillBar({ skill, index }) {
     return () => obs.disconnect();
   }, []);
 
+  React.useEffect(() => {
+    if (inView) {
+      setAnimatedWidth(skill.level);
+    }
+  }, [inView, skill.level]);
+
+  const handleTrigger = () => {
+    setIsResetting(true);
+    setAnimatedWidth(0);
+    setTimeout(() => {
+      setIsResetting(false);
+      setAnimatedWidth(skill.level);
+    }, 50);
+  };
+
   return (
     <div ref={ref} className="glass-card"
-      style={{ padding: '20px', opacity: 0, animation: inView ? `fadeInCard 0.5s ease ${index * 0.04}s forwards` : 'none' }}>
+      onMouseEnter={handleTrigger}
+      onClick={handleTrigger}
+      style={{ 
+        padding: '20px', 
+        opacity: 0, 
+        animation: inView ? `fadeInCard 0.5s ease ${index * 0.04}s forwards` : 'none',
+        cursor: 'pointer'
+      }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <div style={{ width: '36px', height: '36px', borderRadius: '6px', border: '1px solid var(--glass-border)', background: 'var(--btn-sec-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '6px' }}>
@@ -46,7 +70,10 @@ function SkillBar({ skill, index }) {
         </span>
       </div>
       <div style={{ height: '5px', width: '100%', borderRadius: '9999px', background: 'var(--glass-border)' }}>
-        <div className="skill-bar-fill" style={{ width: inView ? `${skill.level}%` : '0%' }} />
+        <div className="skill-bar-fill" style={{ 
+          width: inView ? `${animatedWidth}%` : '0%',
+          transition: isResetting ? 'none' : 'width 1s cubic-bezier(0.4, 0, 0.2, 1)'
+        }} />
       </div>
     </div>
   );

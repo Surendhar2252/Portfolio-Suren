@@ -1,35 +1,43 @@
 import React from 'react';
 
-const experienceData = [
+const educationData = [
   {
     id: 1,
-    role: 'AI/ML Engineering Intern',
-    company: 'Research Lab, KSR CT',
-    period: '2024 - Present',
-    description: 'Building end-to-end ML pipelines for medical imaging and NLP tasks. Developed a CNN model for brain tumor detection achieving 95%+ accuracy, and deployed REST APIs using FastAPI with Docker for scalable inference.',
-    tags: ['PyTorch', 'FastAPI', 'Python', 'OpenCV', 'Docker'],
+    degree: 'Secondary School Leaving Certificate (SSLC)',
+    institution: 'Kongu Matric Hr. Sec. School, Uthukuli, Tirupur, Tamil Nadu, India',
+    period: '2019 - 2020',
+    description: 'Completed secondary school education with foundational training in Science, Mathematics, and Computer science, graduating with a percentage of 71.6%.',
+    tags: [],
   },
   {
     id: 2,
-    role: 'Full-Stack Developer',
-    company: 'Freelance Projects',
-    period: '2023 - 2024',
-    description: 'Designed and deployed full-stack applications using React and Node.js. Integrated Gemini AI for chatbot features (IntelliAssist), built Supabase-backed backends, and delivered responsive UIs with modern glassmorphic design.',
-    tags: ['React', 'Node.js', 'Supabase', 'Gemini API', 'Tailwind CSS'],
+    degree: 'Higher Secondary Education',
+    institution: 'Kongu Matric Hr. Sec. School, Uthukuli, Tirupur, Tamil Nadu, India',
+    period: '2020 - 2022',
+    description: 'Completed Higher Secondary Education focusing on Science and Mathematics, graduating with an overall score of 84.6%.',
+    tags: [],
   },
   {
     id: 3,
-    role: 'DevOps & Automation Enthusiast',
-    company: 'Personal Projects',
-    period: '2022 - 2023',
-    description: 'Explored CI/CD pipelines with Jenkins and Ansible for automated deployments. Built 2D game prototypes with Pygame and automated data collection workflows using Python scripting and PostgreSQL backends.',
-    tags: ['Jenkins', 'Ansible', 'Pygame', 'Python', 'PostgreSQL'],
+    degree: 'B.E. in CSE (AIML)',
+    institution: 'K.S.Rangasamy College of Technology, Tiruchengode, Tamil Nadu, India',
+    period: '2022 - Present',
+    description: 'Pursuing B.E. in Computer Science and Engineering with specialization in AI and Machine Learning. Maintaining a strong academic performance with a CGPA of 8.3.',
+    tags: [],
+  },
+  {
+    id: 4,
+    degree: 'Fullstack Developer Intern',
+    institution: 'Azhizen Solutions, Tiruchengode, Namakkal, Tamil Nadu, India',
+    period: 'March, 2026 - April, 2026',
+    description: 'Completed a full-stack developer internship, working on web architectures, building user interfaces, and integrating backend services.',
+    tags: [],
   },
 ];
 
-export default function Experience() {
+export default function Education() {
   return (
-    <section id="experience" style={{
+    <section id="education" style={{
       padding: '80px 3%',
       position: 'relative',
       maxWidth: '1450px',
@@ -41,12 +49,12 @@ export default function Experience() {
         <p style={{
           fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.2em',
           color: 'var(--cyan)', marginBottom: '12px', fontWeight: 700,
-        }}>Experience</p>
+        }}>Education</p>
         <h2 style={{ fontSize: 'clamp(28px, 4vw, 42px)', color: 'var(--text-primary)', marginBottom: '12px' }}>
-          Professional Journey
+          Educational Path
         </h2>
         <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-          A timeline of my professional accomplishments and technical contributions.
+          A timeline of my academic background and foundational learning.
         </p>
       </div>
 
@@ -57,10 +65,10 @@ export default function Experience() {
         borderLeft: '1px solid var(--glass-border)',
         marginLeft: '8px',
       }}>
-        {experienceData.map((item, i) => (
+        {educationData.map((item, i) => (
           <div key={item.id} style={{
             position: 'relative',
-            marginBottom: i < experienceData.length - 1 ? '48px' : '0',
+            marginBottom: i < educationData.length - 1 ? '48px' : '0',
           }}>
             {/* Timeline node */}
             <div style={{
@@ -91,10 +99,10 @@ export default function Experience() {
               }}>
                 <div>
                   <h3 style={{ fontSize: '20px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '4px' }}>
-                    {item.role}
+                    {item.degree}
                   </h3>
                   <div style={{ fontSize: '16px', fontWeight: 600, color: 'var(--cyan)' }}>
-                    {item.company}
+                    {item.institution}
                   </div>
                 </div>
                 <span style={{
@@ -115,13 +123,15 @@ export default function Experience() {
               </p>
 
               {/* Tag chips */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                {item.tags.map(tag => (
-                  <span key={tag} className="tag-chip">
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              {item.tags.length > 0 && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                  {item.tags.map(tag => (
+                    <span key={tag} className="tag-chip">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         ))}

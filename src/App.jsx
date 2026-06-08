@@ -1,22 +1,24 @@
 import React, { useState, useEffect } from 'react';
-import { Home, User, Briefcase, Code2, History, Mail, Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
+import { Home, User, Briefcase, Code2, GraduationCap, Trophy, Mail, Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
-import Experience from './components/Experience';
+import Education from './components/Education';
+import Achievements from './components/Achievements';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ParticleBackground from './components/ParticleBackground';
 
 // ─── Nav items ────────────────────────────────────────────
 const navItems = [
-  { id: 'hero',       label: 'Home',       icon: Home },
-  { id: 'about',      label: 'About',      icon: User },
-  { id: 'skills',     label: 'Skills',     icon: Code2 },
-  { id: 'projects',   label: 'Projects',   icon: Briefcase },
-  { id: 'experience', label: 'Experience', icon: History },
-  { id: 'contact',    label: 'Contact',    icon: Mail },
+  { id: 'hero',         label: 'Home',         icon: Home },
+  { id: 'about',        label: 'About',        icon: User },
+  { id: 'skills',       label: 'Skills',       icon: Code2 },
+  { id: 'projects',     label: 'Projects',     icon: Briefcase },
+  { id: 'education',    label: 'Education',    icon: GraduationCap },
+  { id: 'achievements', label: 'Achievements', icon: Trophy },
+  { id: 'contact',      label: 'Contact',      icon: Mail },
 ];
 
 // ─── Fixed Header Nav ─────────────────────────────────────
@@ -26,13 +28,7 @@ function Header({ activeSection, theme, setTheme }) {
   const handleClick = (id) => {
     const el = document.getElementById(id);
     if (el) {
-      // Calculate offset if header is fixed
-      const headerHeight = 96;
-      const elementPosition = el.getBoundingClientRect().top + window.scrollY;
-      const offsetPosition = elementPosition - headerHeight;
-
-      window.scrollTo({
-        top: offsetPosition,
+      el.scrollIntoView({
         behavior: 'smooth'
       });
     }
@@ -210,7 +206,8 @@ export default function App() {
         <About />
         <Skills />
         <Projects />
-        <Experience />
+        <Education />
+        <Achievements />
         <Contact />
       </main>
 
