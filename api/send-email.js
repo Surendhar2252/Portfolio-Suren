@@ -21,16 +21,21 @@ export default async function handler(req, res) {
 
   // Read credentials from environment variables (set in Vercel dashboard)
   const smtpEmail = process.env.SMTP_EMAIL;
-  const smtpPassword = process.env.SMTP_APP_PASSWORD;
+  const rawSmtpPassword = process.env.SMTP_APP_PASSWORD;
 
-  if (!smtpEmail || !smtpPassword) {
+  if (!smtpEmail || !rawSmtpPassword) {
     console.error('SMTP credentials are not configured.');
     return res.status(500).json({ error: 'Server email configuration error.' });
   }
 
-  // Create transporter
+  // Clean the app password by removing any spaces Google might have shown
+  const smtpPassword = rawSmtpPassword.replace(/\s+/g, '');
+
+  // Create transporter with explicit host & port (more reliable than 'service: gmail' on Vercel)
   const transporter = nodemailer.createTransport({
-    service: 'gmail',
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true,
     auth: {
       user: smtpEmail,
       pass: smtpPassword,

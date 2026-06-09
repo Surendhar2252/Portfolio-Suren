@@ -62,7 +62,7 @@ export default function ParticleBackground() {
       }
       draw() {
         const isLight = document.documentElement.classList.contains('light');
-        ctx.fillStyle = isLight ? 'rgba(37, 99, 235, 0.48)' : 'rgba(99, 102, 241, 0.4)';
+        ctx.fillStyle = isLight ? 'rgba(37, 99, 235, 0.48)' : 'rgba(99, 102, 241, 0.85)';
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
         ctx.fill();
@@ -79,7 +79,7 @@ export default function ParticleBackground() {
 
     const drawLines = () => {
       const isLight = document.documentElement.classList.contains('light');
-      const lineColor = isLight ? 'rgba(37, 99, 235, 0.12)' : 'rgba(99, 102, 241, 0.06)';
+      const lineColor = isLight ? 'rgba(37, 99, 235, 0.12)' : 'rgba(99, 102, 241, 0.24)';
       
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
@@ -103,7 +103,7 @@ export default function ParticleBackground() {
           const dy = particles[i].y - mouse.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < mouse.radius) {
-            const alphaFactor = isLight ? 0.22 : 0.07;
+            const alphaFactor = isLight ? 0.22 : 0.32;
             const alpha = (1 - dist / mouse.radius) * alphaFactor;
             ctx.strokeStyle = isLight ? `rgba(37, 99, 235, ${alpha})` : `rgba(99, 102, 241, ${alpha})`;
             ctx.lineWidth = 0.9;

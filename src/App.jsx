@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Home, User, Briefcase, Code2, GraduationCap, Trophy, Mail, Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
+import { Home, User, Briefcase, Code2, GraduationCap, Trophy, Mail, Menu, X, Sun, Moon, ArrowUpRight, Terminal } from 'lucide-react';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
+import Experience from './components/Experience';
 import Education from './components/Education';
 import Achievements from './components/Achievements';
 import Contact from './components/Contact';
@@ -15,7 +16,8 @@ const navItems = [
   { id: 'hero',         label: 'Home',         icon: Home },
   { id: 'about',        label: 'About',        icon: User },
   { id: 'skills',       label: 'Skills',       icon: Code2 },
-  { id: 'projects',     label: 'Projects',     icon: Briefcase },
+  { id: 'projects',     label: 'Projects',     icon: Terminal },
+  { id: 'experience',   label: 'Experience',   icon: Briefcase },
   { id: 'education',    label: 'Education',    icon: GraduationCap },
   { id: 'achievements', label: 'Achievements', icon: Trophy },
   { id: 'contact',      label: 'Contact',      icon: Mail },
@@ -206,6 +208,7 @@ export default function App() {
         <About />
         <Skills />
         <Projects />
+        <Experience />
         <Education />
         <Achievements />
         <Contact />

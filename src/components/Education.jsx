@@ -25,14 +25,6 @@ const educationData = [
     description: 'Pursuing B.E. in Computer Science and Engineering with specialization in AI and Machine Learning. Maintaining a strong academic performance with a CGPA of 8.3.',
     tags: [],
   },
-  {
-    id: 4,
-    degree: 'Fullstack Developer Intern',
-    institution: 'Azhizen Solutions, Tiruchengode, Namakkal, Tamil Nadu, India',
-    period: 'March, 2026 - April, 2026',
-    description: 'Completed a full-stack developer internship, working on web architectures, building user interfaces, and integrating backend services.',
-    tags: [],
-  },
 ];
 
 export default function Education() {

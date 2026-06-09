@@ -279,30 +279,6 @@ export default function Hero() {
                 background: 'var(--bg-color)',
               }}
             />
-
-
-
-            {/* Overlapping Badge: Code Badge */}
-            <div style={{
-              position: 'absolute',
-              bottom: '36px',
-              right: '-20px',
-              width: '56px',
-              height: '56px',
-              borderRadius: '16px',
-              background: 'linear-gradient(135deg, var(--cyan) 0%, var(--purple) 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#ffffff',
-              boxShadow: '0 8px 20px rgba(99, 102, 241, 0.35)',
-              zIndex: 10,
-            }}>
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
-            </div>
           </div>
         </div>
       </div>
