@@ -56,7 +56,7 @@ function SkillBar({ skill, index }) {
         animation: inView ? `fadeInCard 0.5s ease ${index * 0.04}s forwards` : 'none',
         cursor: 'pointer'
       }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', marginBottom: '14px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <div style={{ width: '36px', height: '36px', borderRadius: '6px', border: '1px solid var(--glass-border)', background: 'var(--btn-sec-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '6px' }}>
             <img src={skill.logo} alt={skill.name}
@@ -65,9 +65,6 @@ function SkillBar({ skill, index }) {
           </div>
           <p style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text-primary)' }}>{skill.name}</p>
         </div>
-        <span style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-primary)' }}>
-          {skill.level}%
-        </span>
       </div>
       <div style={{ height: '5px', width: '100%', borderRadius: '9999px', background: 'var(--glass-border)' }}>
         <div className="skill-bar-fill" style={{ 

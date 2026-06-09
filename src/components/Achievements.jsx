@@ -23,7 +23,7 @@ const achievementData = [
     title: 'TCS Codevita Season 13',
     issuer: 'Secured global rank of 5713',
     description: 'Achievement in securing a global rank of 5713 and demonstrating exceptional competitive coding skills.',
-    tags: ['Competitive Coding', 'Algorithms', 'Data Structures', 'C++ / Python'],
+    tags: ['Algorithms', 'Data Structures', 'C / Python'],
     metrics: [
       { icon: '🌍', value: '5713', label: 'Global Rank' },
       { icon: '⚡', value: 'Season 13', label: 'Event Edition' },
